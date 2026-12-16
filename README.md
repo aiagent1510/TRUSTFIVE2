@@ -9,6 +9,39 @@ https://github.com/esterhuizen/opensidekick
 
 Brand: https://trustfive.co.uk
 
+## v0.9.0 — feature parity with the big agents
+
+Built after lining up what browser-use, Agent Zero, Meta's Muse, and Grok's
+agent mode actually do, and porting the ideas to a bring-your-own-key extension
+(no decompiling anything: open-source code and public docs only).
+
+**Long-term memory** (Agent Zero / Grok memory). The agent has
+`memory_save` / `memory_search` / `memory_forget` tools. Saved facts ride into
+every chat's system prompt ("What you remember about the user"), stored in
+chrome.storage.local — capped, keyword-searchable, never synced anywhere. Say
+"remember I prefer trains" and it sticks across chats; say "forget that" and
+it goes.
+
+**Sub-agent delegation** (Agent Zero / Grok DeepSearch). `delegate_task` hands
+2-5 research sub-tasks to sub-agents that run in parallel with fresh context
+windows, do their own web searches, and report condensed findings back to the
+lead agent. Needs the web-search key; no tabs touched, so parallel sub-agents
+can't race each other on the page.
+
+**Element badges** (browser-use set-of-marks). `highlight_elements` draws
+numbered badges on the page over the exact refs from the last `read_page`, so
+the user can see which button is "14" before the agent clicks it; badges clear
+on the next read or page change. `clear_highlights` removes them.
+
+**Voice** (Grok voice mode, browser-built-in engines). A mic button in the
+composer for dictation (Chrome's SpeechRecognition) and a speaker toggle that
+reads finished replies aloud (speechSynthesis). No service, no key; the mic
+button simply stays hidden where the engine doesn't exist.
+
+Toolset is now 31 tools (23 classic + web_search, generate_image, the three
+memory tools, highlight/clear, and delegate_task). Tests: 53 passing
+(12 new memory tests).
+
 ## v0.8.1 — the two big chat-assistant features
 
 **Web search with citations.** Settings → Web search: paste a Tavily or Brave

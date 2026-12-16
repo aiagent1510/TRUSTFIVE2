@@ -18,7 +18,7 @@ test("a long goal is capped without splitting a word", () => {
   const words = Array.from({ length: 100 }, (_, i) => `word${i}`).join(" ");
   const g = normalizeGoal(words);
   assert.ok(g.length <= GOAL_MAX_CHARS);
-  assert.ok(g.endsWith("\u2026"));
+  assert.ok(g.endsWith("…"));
   assert.ok(g.startsWith("word0"));
 });
 
