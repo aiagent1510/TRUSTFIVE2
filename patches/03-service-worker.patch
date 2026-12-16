@@ -1,0 +1,30 @@
+diff -ruN orig62/src/background/service-worker.js v08/src/background/service-worker.js
+--- orig62/src/background/service-worker.js    2026-12-15 23:02:21.000000000 +0000
++++ v08/src/background/service-worker.js 2026-12-16 07:55:01.448433075 +0000
+@@ -38,6 +38,8 @@
+   emptyIndex,
+ } from "./sessions.js";
+ import { resolveSource, isNoteworthyChange, featureEnabled, thresholdFor } from "./decisions.js";
++import { formatAttachmentsBlock, attachmentSummary } from "../common/attachments.js";
++import { taskWithGoal } from "../common/goal.js";
+ import { runAgent } from "./agent.js";
+ import { detachAll, cdpAvailable } from "./cdp.js";
+ import { ensureContentScript, groupTab } from "./tools.js";
+@@ -687,9 +689,15 @@
+   await loadLive();
+   if (msg.newChat) await resetLive();
+   if (!session) session = { id: crypto.randomUUID(), sensitive: false };
++  // The user message carries three things from the Add menu, folded into one
++  // content string: the persistent goal (if set), the task text, and any
++  // attached files as a fenced-off context block. Caps were applied when the
++  // panel collected them; here they are just formatted.
++  const attachments = Array.isArray(msg.attachments) ? msg.attachments : [];
++  const content = [taskWithGoal(msg.task, msg.goal), formatAttachmentsBlock(attachments)].filter(Boolean).join("\n\n");
+   // A replayed workflow's steps carry page-written labels: not the user's words.
+-  conversation.push(msg.source === "workflow" ? { role: "user", content: msg.task, seeded: true } : { role: "user", content: msg.task });
+-  emit({ kind: "user_echo", text: msg.task });
++  conversation.push(msg.source === "workflow" ? { role: "user", content, seeded: true } : { role: "user", content });
++  emit({ kind: "user_echo", text: msg.task, files: attachments.length ? attachmentSummary(attachments) : "" });
+   // Captured now: New chat mid-run must not redirect this run's save.
+   const runSession = session;
+   const runConversation = conversation;

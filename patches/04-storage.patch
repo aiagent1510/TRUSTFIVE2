@@ -1,0 +1,18 @@
+diff -ruN orig62/src/background/storage.js v08/src/background/storage.js
+--- orig62/src/background/storage.js 2026-12-15 23:02:21.000000000 +0000
++++ v08/src/background/storage.js 2026-12-16 08:11:59.777153668 +0000
+@@ -37,6 +37,14 @@
+       ...(stored.decisions || {}),
+       features: { ...DEFAULT_CONFIG.decisions.features, ...((stored.decisions || {}).features || {}) },
+     },
++    webSearch: {
++      ...DEFAULT_CONFIG.webSearch,
++      ...(stored.webSearch || {}),
++    },
++    imageGen: {
++      ...DEFAULT_CONFIG.imageGen,
++      ...(stored.imageGen || {}),
++    },
+   };
+ }
+ 

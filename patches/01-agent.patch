@@ -1,0 +1,116 @@
+diff -ruN orig62/src/background/agent.js v08/src/background/agent.js
+--- orig62/src/background/agent.js      2026-12-15 23:02:21.000000000 +0000
++++ v08/src/background/agent.js 2026-12-16 08:12:30.369140654 +0000
+@@ -11,6 +11,7 @@
+ import { parsePlan, planToText, hostFromDomain } from "./plan.js";
+ import { touchesSensitiveSite } from "./sessions.js";
+ import { pageContextNote, compactForModel, asksUser, mentionsConsequence, truncateForModel, CONTINUE_NUDGE, MAX_NUDGES } from "./context.js";
++import { appendSourcesBlock } from "../common/websearch.js";
+ import { connectServer, listTools, callTool, closeSession, mcpToolName, flattenMcpContent } from "./mcp.js";
+ import { resolveSource, classifyInjection, classifyAction, createBreaker, thresholdFor, featureEnabled } from "./decisions.js";
+ import { cdpAvailable } from "./cdp.js";
+@@ -105,11 +106,17 @@
+   }
+ }
+ 
+-export function selectTools(settings, { cdpAvailable, jsAvailable }) {
++export function selectTools(config, { cdpAvailable, jsAvailable, imageGenAvailable }) {
++  const settings = config.settings || {};
+   return TOOL_DEFS.filter((t) => {
+     if (t.visionOnly && !settings.enableVision) return false;
+     if (t.jsOnly && !(settings.enableJsTool && jsAvailable)) return false;
+     if (t.cdpOnly && !(settings.enableCdp && cdpAvailable)) return false;
++    // Web search only when it is switched on with a key behind it.
++    if (t.webSearchOnly && !(config.webSearch && config.webSearch.enabled && config.webSearch.apiKey)) return false;
++    // Image generation only when switched on and the active provider speaks
++    // the OpenAI wire format (that's where the images endpoint lives).
++    if (t.imageOnly && !imageGenAvailable) return false;
+     return true;
+   });
+ }
+@@ -120,7 +127,11 @@
+ 
+   const maxSteps = Math.max(1, config.settings.maxSteps || 25);
+   const s = config.settings;
+-  const tools = selectTools(s, { cdpAvailable: cdpAvailable(), jsAvailable: jsToolSupported(chrome) });
++  // Image generation borrows the active provider's endpoint and key; the
++  // model name comes from the imageGen settings block.
++  const imageGenAvailable =
++    !!(config.imageGen && config.imageGen.enabled && config.imageGen.model && provider && provider.type === "openai");
++  const tools = selectTools(config, { cdpAvailable: cdpAvailable(), jsAvailable: jsToolSupported(chrome), imageGenAvailable });
+ 
+   // Connect enabled MCP servers and add their tools to the model's toolset.
+   const mcpDispatch = new Map(); // localName -> { server, session, remoteName }
+@@ -243,8 +254,19 @@
+     known: new Set([initialTabId]),
+     // A password, card or code field may only get a value the user typed.
+     secretOk: (text) => userGave(conversation, text),
++    // The web_search tool runs against the user's chosen backend (or is
++    // refused as unconfigured); see common/websearch.js.
++    webSearch: config.webSearch || {},
++    // The generate_image tool runs against the active OpenAI-style provider.
++    imageGen: imageGenAvailable
++      ? { baseUrl: provider.baseUrl, apiKey: provider.apiKey, model: config.imageGen.model }
++      : null,
+   };
+ 
++  // Sources from every web_search this run, appended to the final reply so
++  // the side panel can linkify the model's [n] citations.
++  const searchSources = [];
++
+   // Plan-approval mode: propose a plan and wait for approval before acting.
+   if (config.settings.autonomy === "plan" && requestPlanApproval) {
+     emit({ kind: "planning" });
+@@ -336,6 +358,14 @@
+     }
+ 
+     // Record the assistant turn (text + any tool calls).
++    // A text-only, non-nudged reply is the final answer: it is where the
++    // Sources list belongs, so citations render for this reply (and survive
++    // into the saved chat). The nudge path re-answers after, so it is excluded.
++    const hasToolCalls = !!(result.toolCalls && result.toolCalls.length);
++    const willNudge = acted && nudges < MAX_NUDGES && !injectionSeen && !asksUser(result.content) && !mentionsConsequence(result.content);
++    if (!hasToolCalls && !willNudge && searchSources.length) {
++      result.content = appendSourcesBlock(result.content || "", searchSources);
++    }
+     conversation.push({
+       role: "assistant",
+       content: result.content || "",
+@@ -386,7 +416,7 @@
+           content: JSON.stringify({ ok: true }),
+         });
+         endTurn(ci + 1);
+-        emit({ kind: "finish", summary });
++        emit({ kind: "finish", summary: appendSourcesBlock(summary, searchSources) });
+         emit({ kind: "done" });
+         return;
+       }
+@@ -805,6 +835,17 @@
+       } catch (e) {
+         toolResult = { ok: false, error: String(e.message || e) };
+       }
++      // Keep this run's search results so the final reply can cite them.
++      if (call.name === "web_search" && toolResult && toolResult.ok && Array.isArray(toolResult.results)) {
++        searchSources.push(...toolResult.results);
++      }
++      // A generated image is FOR THE USER, not the model: emit it to the side
++      // panel and replace the result with its text confirmation (unlike a
++      // screenshot, it never goes back into the model's context).
++      if (call.name === "generate_image" && toolResult && toolResult.ok && toolResult.image) {
++        emit({ kind: "image", src: toolResult.image, alt: toolResult.alt || "" });
++        toolResult = { ok: true, note: toolResult.note || "Image generated and shown to the user." };
++      }
+       ctx.secretConfirmed = false;
+       ctx.expect = undefined;
+       ctx.expectSubmits = undefined;
+@@ -1090,6 +1131,10 @@
+       return `scrolled ${r.direction || ""}`;
+     case "wait":
+       return `waited ${r.waited_seconds}s`;
++    case "web_search":
++      return `searched — ${(r.results || []).length} result${(r.results || []).length === 1 ? "" : "s"}`;
++    case "generate_image":
++      return "generated an image";
+     default:
+       return "done";
+   }
