@@ -1,13 +1,13 @@
 {
   "tool": "trust5-update-feed",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "channel": "stable",
-  "publishedAt": "2026-12-19",
+  "publishedAt": "2026-12-20",
   "url": "https://github.com/aiagent1510/TRUSTFIVE2",
-  "notes": "Trust5 v1.5.0 — the update banner at the top of the side panel (background check parks new releases; Update jumps to Settings -> Updates: backup, download, SHA-256 verify, guided same-folder install). Auto-download is now ON by default: the background check fetches + verifies the zip into Downloads/Trust5 Updates by itself; only the folder copy + reload stay manual (Chrome requires a human for that on unpacked extensions). The updater now also reassembles zips shipped as base64 parts in this repo (zip.b64Urls), verifying the checksum after reassembly. Also since 1.4.0: EasyVoice MCP server (speaking agent, one click in Extras), the EasyVoice TTS card end-to-end (14 free voices baked in, Test speaks), and the persistent user database that survives every upgrade.",
+  "notes": "Trust5 v1.5.1 — updates finish with one click now: once a release is downloaded (the background check does that automatically), the top banner's button becomes Restart, and Settings -> Updates gets a Restart Trust5 now button — the panel reloads straight onto the new version, keeping every key and setting. Includes everything since 1.4.0: the update banner, SHA-256-verified auto-download, EasyVoice MCP (speaking agent), the working EasyVoice TTS card, and the persistent user database.",
   "zip": {
-    "url": "",
-    "sha256": "",
-    "sizeBytes": 0
+    "url": "https://trust5-updates-civs.zai-ai.site/Trust5-v1.5.1.zip",
+    "sha256": "3a7cbcbb83b88167f95b0718c627c9c2068aa5c201b3f2d374a8e89a0eaae6e6",
+    "sizeBytes": 447510
   }
 }
