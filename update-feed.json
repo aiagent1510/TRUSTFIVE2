@@ -1,13 +1,13 @@
 {
   "tool": "trust5-update-feed",
-  "version": "1.0.0",
+  "version": "1.5.0",
   "channel": "stable",
   "publishedAt": "2026-12-19",
-  "url": "https://github.com/aiagent1510/TRUSTFIVE2/releases/new",
-  "notes": "Trust5 v1.0.0 — Jarvis voice (built-in, free, keyless: Settings → Voice), the Update Manager (Settings → Updates), and the live provider picker over all 116 providers. Attach Trust5-v1.0.0.zip to the v1.0.0 GitHub release and every install picks it up automatically with SHA-256 verification.",
+  "url": "https://github.com/aiagent1510/TRUSTFIVE2",
+  "notes": "Trust5 v1.5.0 — the update banner at the top of the side panel (background check parks new releases; Update jumps to Settings -> Updates: backup, download, SHA-256 verify, guided same-folder install). Auto-download is now ON by default: the background check fetches + verifies the zip into Downloads/Trust5 Updates by itself; only the folder copy + reload stay manual (Chrome requires a human for that on unpacked extensions). The updater now also reassembles zips shipped as base64 parts in this repo (zip.b64Urls), verifying the checksum after reassembly. Also since 1.4.0: EasyVoice MCP server (speaking agent, one click in Extras), the EasyVoice TTS card end-to-end (14 free voices baked in, Test speaks), and the persistent user database that survives every upgrade.",
   "zip": {
-    "url": "https://github.com/aiagent1510/TRUSTFIVE2/releases/download/v1.0.0/Trust5-v1.0.0.zip",
-    "sha256": "50bb4e9571105eb4c5d5ed7e898290ee614605b514bb3347cc1ebf3eb9460922",
-    "sizeBytes": 1193362
+    "url": "",
+    "sha256": "",
+    "sizeBytes": 0
   }
 }
