@@ -1,0 +1,13 @@
+{
+  "tool": "trust5-update-feed",
+  "version": "1.0.0",
+  "channel": "stable",
+  "publishedAt": "2026-12-19",
+  "url": "https://github.com/aiagent1510/TRUSTFIVE2/releases/new",
+  "notes": "Trust5 v1.0.0 — Jarvis voice (built-in, free, keyless: Settings → Voice), the Update Manager (Settings → Updates), and the live provider picker over all 116 providers. Attach Trust5-v1.0.0.zip to the v1.0.0 GitHub release and every install picks it up automatically with SHA-256 verification.",
+  "zip": {
+    "url": "https://github.com/aiagent1510/TRUSTFIVE2/releases/download/v1.0.0/Trust5-v1.0.0.zip",
+    "sha256": "50bb4e9571105eb4c5d5ed7e898290ee614605b514bb3347cc1ebf3eb9460922",
+    "sizeBytes": 1193362
+  }
+}
