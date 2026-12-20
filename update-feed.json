@@ -1,13 +1,13 @@
 {
   "tool": "trust5-update-feed",
-  "version": "1.5.2",
+  "version": "1.5.3",
   "channel": "stable",
   "publishedAt": "2026-12-20",
   "url": "https://github.com/aiagent1510/TRUSTFIVE2",
-  "notes": "Trust5 v1.5.2 — 'Scan my whole PC for API keys' now sweeps an entire drive in one pass: up to 50,000 files, live progress and a Stop button. Fixed a corrupted loop that could break folder scanning. System noise directories are skipped automatically so the sweep stays fast. Includes everything from 1.5.1: one-click Restart updates with SHA-256-verified downloads, keys and settings preserved.",
+  "notes": "Trust5 v1.5.3 — the key scanner now finds keys where they actually live: .env.local/.env.production, AWS credentials, .kube/config, .ssh/config, settings.xml and extensionless config files. New key shapes: AWS (AKIA), Slack, GitLab and DigitalOcean tokens. Includes v1.5.2's one-button whole-PC scan with live progress and Stop. 215 tests green; keys and settings preserved on update.",
   "zip": {
-    "url": "https://trust5-updates-civs.zai-ai.site/Trust5-v1.5.2.zip",
-    "sha256": "542b87995fac889b2b27136403a94abd31e49f57fb5ac87c8913e763d955c1d6",
-    "sizeBytes": 416576
+    "url": "https://trust5-updates-civs.zai-ai.site/Trust5-v1.5.3.zip",
+    "sha256": "20aba3d24c5f22081201aa3a0d73990e1d2b4c3466208ffc4479e3526d8feff3",
+    "sizeBytes": 417201
   }
 }
