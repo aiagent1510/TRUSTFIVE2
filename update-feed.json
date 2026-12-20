@@ -1,13 +1,13 @@
 {
   "tool": "trust5-update-feed",
-  "version": "1.5.4",
+  "version": "1.5.5",
   "channel": "stable",
   "publishedAt": "2026-12-20",
   "url": "https://github.com/aiagent1510/TRUSTFIVE2",
-  "notes": "Trust5 v1.5.4 — new Memory panel: see everything the agent remembers about you, edit any fact, delete one, export all as JSON, or wipe it all in one click; plus manual add. Memory controls take effect instantly, mid-chat. Includes v1.5.3's whole-PC key scanner fixes. 217 tests green; keys, hosts and memory preserved on update.",
+  "notes": "Trust5 v1.5.5 — persistent, resumable tasks: every task is now saved with its goal, plan and progress, so a browser restart never loses where the agent got to. New 'Tasks & progress' panel shows live progress and lets you resume an interrupted task, stop it, or clear the list. Includes 1.5.4's memory panel. 226 tests green; keys, hosts and memory preserved on update.",
   "zip": {
-    "url": "https://trust5-updates-civs.zai-ai.site/Trust5-v1.5.4.zip",
-    "sha256": "6441410a96582c1d7ddd271bbb29e7b9e82808354541b4997490aa09f4a83284",
-    "sizeBytes": 413312
+    "url": "https://trust5-updates-civs.zai-ai.site/Trust5-v1.5.5.zip",
+    "sha256": "b89c6981b888d6fc0e1e2dd015995165bdcb97570236ec0e80115337d267f215",
+    "sizeBytes": 422222
   }
 }
