@@ -1,13 +1,13 @@
 {
   "tool": "trust5-update-feed",
-  "version": "1.5.3",
+  "version": "1.5.4",
   "channel": "stable",
   "publishedAt": "2026-12-20",
   "url": "https://github.com/aiagent1510/TRUSTFIVE2",
-  "notes": "Trust5 v1.5.3 — the key scanner now finds keys where they actually live: .env.local/.env.production, AWS credentials, .kube/config, .ssh/config, settings.xml and extensionless config files. New key shapes: AWS (AKIA), Slack, GitLab and DigitalOcean tokens. Includes v1.5.2's one-button whole-PC scan with live progress and Stop. 215 tests green; keys and settings preserved on update.",
+  "notes": "Trust5 v1.5.4 — new Memory panel: see everything the agent remembers about you, edit any fact, delete one, export all as JSON, or wipe it all in one click; plus manual add. Memory controls take effect instantly, mid-chat. Includes v1.5.3's whole-PC key scanner fixes. 217 tests green; keys, hosts and memory preserved on update.",
   "zip": {
-    "url": "https://trust5-updates-civs.zai-ai.site/Trust5-v1.5.3.zip",
-    "sha256": "20aba3d24c5f22081201aa3a0d73990e1d2b4c3466208ffc4479e3526d8feff3",
-    "sizeBytes": 417201
+    "url": "https://trust5-updates-civs.zai-ai.site/Trust5-v1.5.4.zip",
+    "sha256": "6441410a96582c1d7ddd271bbb29e7b9e82808354541b4997490aa09f4a83284",
+    "sizeBytes": 413312
   }
 }
