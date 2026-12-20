@@ -1,0 +1,64 @@
+# Trust5 — Agent Feature Parity Inventory
+
+Last verified: 2026-12-20 against repo at v1.5.4 (217 tests green).
+Purpose: single source of truth for the autonomous engineering agent. Update after every completed increment. Verify claims against code before trusting this file.
+
+## Legend
+
+- [x] implemented & verified
+- [~] partially implemented (notes say what's missing)
+- [ ] not started
+
+## What Trust5 already does (do NOT rebuild)
+
+| Area | Status | Evidence / notes |
+| --- | --- | --- |
+| Encrypted local vault for API keys | [x] | `trust5.vault.v1` in chrome.storage; `mergeSeedVault` preserves data across upgrades |
+| Whole-PC API-key scanner | [x] | File System Access API, `src/options/options.js` scanFolder(wholePC), patterns in `src/common/keyscan.js`; detects AWS/Azure/GCP/Slack/GitHub/GitLab/Anthropic/OpenRouter/HF/DO/generic sk-; abortable, progress UI |
+| Auto-update pipeline | [x] | update-feed.json (GitHub main) → static site zips → SHA-256 + sizeBytes verify → banner → `chrome.runtime.reload()`; vault/hosts preserved; E2E verified for 1.5.2→1.5.3 and 1.5.3→1.5.4 |
+| Scheduled update checks | [x] | `chrome.alarms` |
+| Memory engine | [x] | `src/common/memory.js`: save/dedupe/cap (200), IDF-weighted search, forget by id/query, prompt injection; `trust5.memory.v1` |
+| Memory user controls | [x] | v1.5.4 Options Memory panel: view (newest-first), IDF search filter, inline edit, delete one, manual add, Export JSON (`exportMemories`), Forget-everything with confirm |
+| Long-term memory agent tools | [x] | memory_save / memory_search / memory_forget in `src/background/tools.js` |
+| Store publishing (Path 1) | [x] | CWS API v2 script `scripts/cws-publish-v2.mjs`; item kephadopoalnodjmibogekilhfcoahbg; publisher 4f3a84c9-b646-4621-abd4-0eac4ed6798c; secrets outside repo |
+| Store publishing (Path 2) | [~] | workflow YAML prepared (v2 endpoints) — needs commit to GitHub + 5 repo secrets; NOTE: repo holds only feed/manifest/docs, not full source, so the workflow's build-from-repo step needs a source mirror or an artifact input |
+| Hosts management | [x] | `trust5.hosts.v1` |
+| Onboarding seed prompt | [x] | dismissible, `trust5.seedDismissed.v1` |
+
+## Competitor gaps — priority order
+
+### 1. Memory & personalization controls — [x] (v1.5.4, 2026-12-20)
+- Implemented: Memory panel in Options (`sec-memory`) — view all entries (newest first, IDF search filter), inline edit, delete one, add manually, Export JSON (`exportMemories`), Forget-everything with confirm. Writes `trust5.memory.v1` via the same store the agent's memory_save/search/forget tools use, so controls take effect instantly.
+- Tests: tests/memory.test.js — export shape/sort/fields + empty/ragged input; suite 217 green.
+- Remaining: per-tag filters; "forget matching this search" button (agent-side memory_forget already supports it).
+
+### 2. Persistent, resumable tasks — [ ]
+- Missing: task store with plan, checkpoints, progress, cancel, recovery after extension restart.
+- Acceptance: task survives `chrome.runtime.reload()`; cancel stops within one tick; progress visible in UI.
+
+### 3. Routines (scheduled/event runs) — [ ]
+- Missing: user-defined routines on chrome.alarms with run log, retry, pause/resume, missed-run policy.
+- Acceptance: routine fires per schedule, logs each run, missed run while browser closed handled per policy; pause blocks firing.
+
+### 4. Unified activity & approval history — [ ]
+- Missing: durable log of proposals, decisions, actions, failures, rollbacks in one UI.
+- Acceptance: every consequential action (consent required) appears with timestamp, target, outcome; user can filter and clear.
+
+### 5. Named specialist agents — [ ]
+### 6. Task teaching (workflow → editable skill) — [ ]
+- Hard constraint: never capture passwords, payment data, one-time codes, CAPTCHAs.
+### 7. Connectors & tools with least privilege — [ ]
+### 8. Onboarding / a11y / error states polish — [~]
+- Have: basic onboarding seed; missing systematic empty/error/permission/offline states.
+
+## Known external blockers / pending
+
+- CWS review of v1.5.1 in progress (submitted 2026-12-19/20); on approval, push v1.5.4 via Path 1 (v2 API).
+- GitHub repo lacks full source mirror — Path 2 workflow build step and agent-brief repo assumptions depend on adding it.
+- Windows Companion auto-update: not started; template = extension update pipeline.
+
+## Rules for updating this file
+
+- Move nothing to [x] without verifying the user-facing flow, not just code presence.
+- Cite public competitor sources when adding parity claims.
+- Record exact test counts after each increment.
