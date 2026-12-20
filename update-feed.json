@@ -1,13 +1,13 @@
 {
   "tool": "trust5-update-feed",
-  "version": "1.5.6",
+  "version": "1.5.7",
   "channel": "stable",
   "publishedAt": "2026-12-20",
   "url": "https://github.com/aiagent1510/TRUSTFIVE2",
-  "notes": "Trust5 v1.5.6 — routines: scheduled tasks now keep a run log you can open in Settings, retry failed runs automatically (up to 3 tries with 5/15/60-minute backoff), and can catch up on runs missed while the browser was closed (per-task choice). Includes v1.5.5's persistent resumable tasks and v1.5.4's memory panel. 231 tests green; keys, hosts and memory preserved on update.",
+  "notes": "Trust5 v1.5.7 — Windows Companion bridge: pair the extension with the Trust5 Companion on your PC from Settings (port + pairing token, Test connection), plus the Companion install/upgrade/DPAPI scripts ported into the build, a fixed Activity-log kind filter, and the December branch audit doc. Includes everything in v1.5.6. 239 tests green; keys, hosts and memory preserved on update.",
   "zip": {
-    "url": "https://trust5-updates-civs.zai-ai.site/Trust5-v1.5.6.zip",
-    "sha256": "82d969949f27a1dcc4c82ef7c4e6c1a9459b0b64bc29d1d14655049588fd5a90",
-    "sizeBytes": 426779
+    "url": "https://trust5-updates-civs.zai-ai.site/Trust5-v1.5.7.zip",
+    "sha256": "58ffed4e3863f277915aed62865f2950e2aad4e46fe900dbb7330b1d2f44f1b1",
+    "sizeBytes": 439112
   }
 }
