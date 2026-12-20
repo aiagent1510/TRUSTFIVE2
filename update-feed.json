@@ -1,13 +1,13 @@
 {
   "tool": "trust5-update-feed",
-  "version": "1.5.5",
+  "version": "1.5.6",
   "channel": "stable",
   "publishedAt": "2026-12-20",
   "url": "https://github.com/aiagent1510/TRUSTFIVE2",
-  "notes": "Trust5 v1.5.5 — persistent, resumable tasks: every task is now saved with its goal, plan and progress, so a browser restart never loses where the agent got to. New 'Tasks & progress' panel shows live progress and lets you resume an interrupted task, stop it, or clear the list. Includes 1.5.4's memory panel. 226 tests green; keys, hosts and memory preserved on update.",
+  "notes": "Trust5 v1.5.6 — routines: scheduled tasks now keep a run log you can open in Settings, retry failed runs automatically (up to 3 tries with 5/15/60-minute backoff), and can catch up on runs missed while the browser was closed (per-task choice). Includes v1.5.5's persistent resumable tasks and v1.5.4's memory panel. 231 tests green; keys, hosts and memory preserved on update.",
   "zip": {
-    "url": "https://trust5-updates-civs.zai-ai.site/Trust5-v1.5.5.zip",
-    "sha256": "b89c6981b888d6fc0e1e2dd015995165bdcb97570236ec0e80115337d267f215",
-    "sizeBytes": 422222
+    "url": "https://trust5-updates-civs.zai-ai.site/Trust5-v1.5.6.zip",
+    "sha256": "82d969949f27a1dcc4c82ef7c4e6c1a9459b0b64bc29d1d14655049588fd5a90",
+    "sizeBytes": 426779
   }
 }
