@@ -1,13 +1,13 @@
 {
   "tool": "trust5-update-feed",
-  "version": "1.5.7",
+  "version": "1.5.8",
   "channel": "stable",
-  "publishedAt": "2026-12-20",
+  "publishedAt": "2026-12-21",
   "url": "https://github.com/aiagent1510/TRUSTFIVE2",
-  "notes": "Trust5 v1.5.7 — Windows Companion bridge: pair the extension with the Trust5 Companion on your PC from Settings (port + pairing token, Test connection), plus the Companion install/upgrade/DPAPI scripts ported into the build, a fixed Activity-log kind filter, and the December branch audit doc. Includes everything in v1.5.6. 239 tests green; keys, hosts and memory preserved on update.",
+  "notes": "Trust5 v1.5.8 — Free models section: Settings now has a Free model catalog. Press Refresh to pull the live Free-LLM catalog (free-llm.com, MIT; GitHub mirror fallback) and see the best free providers and models to run with a free key — quality tiers, reasoning flags, and signup recommendations ranked by Trust5. Also fixed: the catalog snapshot round-trip that could blank provider entries after a successful refresh; run a local freellmapi gateway and add it as one custom provider to reach ~75 free upstreams. Includes everything in v1.5.7. 250 tests green; keys, hosts and memory preserved on update.",
   "zip": {
-    "url": "https://trust5-updates-civs.zai-ai.site/Trust5-v1.5.7.zip",
-    "sha256": "58ffed4e3863f277915aed62865f2950e2aad4e46fe900dbb7330b1d2f44f1b1",
-    "sizeBytes": 439112
+    "url": "https://trust5-updates-civs.zai-ai.site/Trust5-v1.5.8.zip",
+    "sha256": "bbfed70ed1ac87643fef78a337b380535923ad66670b95c930beaadce2c36711",
+    "sizeBytes": 445689
   }
 }
